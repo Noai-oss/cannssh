@@ -6,10 +6,10 @@ cannssh 是 Windows 上的非官方 CANNLab SSH 连接工具。你可以用固�
 
 安装 uv、Python 3.10+、Node.js 和 Windows OpenSSH 客户端。启动 CANNLab 目标环境，准备好 GitCode 个人访问令牌。
 
-在源码根目录打开 PowerShell，依次运行以下命令。
+在 PowerShell 中从 PyPI 安装 cannssh 并配置首次连接。
 
 ```powershell
-uv tool install .
+uv tool install cannssh
 cannssh install-helper
 cannssh login
 cannssh add
@@ -102,20 +102,22 @@ Include "~/.cannssh/runtime/ssh-*.conf"
 
 用户数据位于 `%USERPROFILE%\.cannssh`。`config.json` 保存本地绑定，`pat.dpapi` 保存当前 Windows 用户加密的凭据。手动编辑配置前先停止后台。
 
-## 更新与开发
+## 更新
 
-更新前先结束 SSH 会话。更新本地源码后，在源码根目录依次运行以下命令。`cannssh stop` 会停止所有本地转发。
+更新前先结束 SSH 会话。`cannssh stop` 会停止所有本地转发。
 
 ```powershell
 cannssh stop
-uv tool install --force .
+uv tool upgrade cannssh
 cannssh install-helper
 cannssh start
 ```
 
-开发时可用 `uv tool install --editable .`，改动后重启后台。
+## 开发
 
-在源码根目录安装开发工具并运行检查。
+在源码根目录可用 `uv tool install --editable .` 安装开发版，改动后重启后台。
+
+安装开发工具并运行检查。
 
 ```powershell
 uv sync
@@ -129,4 +131,4 @@ Ruff 会自动修复和格式化 Python 文件。提交前请检查并重新暂�
 
 测试使用隔离目录，不连接真实云端。helper 回归测试需要 Node.js 和固定版本的官方原文件。可用 `cannssh install-helper` 准备缓存，或将 `CANNSSH_TEST_HELPER` 指向原文件。测试会校验 SHA-256，缺少运行条件时会跳过相关用例。
 
-更多细节见[架构与维护约定](docs/architecture.md)和[连接建立与 helper 接口交互](docs/forwarding-protocol.md)。
+更多细节见[架构与维护约定](https://github.com/Noai-oss/cannssh/blob/main/docs/architecture.md)和[连接建立与 helper 接口交互](https://github.com/Noai-oss/cannssh/blob/main/docs/forwarding-protocol.md)。
