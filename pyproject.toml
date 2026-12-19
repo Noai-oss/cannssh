@@ -8,6 +8,8 @@ version = "0.1.0"
 description = "Unofficial SSH CLI for CANNLab development environments on Windows"
 authors = [{ name = "Noai-oss" }]
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
     "httpx[socks]>=0.28.1,<0.29",
