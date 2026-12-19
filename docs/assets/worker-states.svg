@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1140" viewBox="0 0 1280 1140" role="img" aria-labelledby="title description">
+<title id="title">cannssh 环境线程状态转移</title>
+<desc id="description">从 starting 进入 connecting，成功后 ready。暂时性失败进入 retrying，退避后重新连接。ready 探测失败进入 recovering，探测恢复回到 ready，持续失败至少九十秒后进入 retrying。所有活动状态收到停止请求或遇到不可重试错误后进入 stopping，清理后分别进入 stopped 或 error；随后 start 创建新线程。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 1 L 9 5 L 0 9 Z" fill="#525563"/></marker></defs>
+<style>
+text { font-family: "Microsoft YaHei", "Segoe UI", "Noto Sans CJK SC", sans-serif; text-anchor: middle; fill: #252336; }
+.panel { fill: #fcfbff; stroke: #ddd8eb; stroke-width: 1.5; }
+.node { fill: #f2effc; stroke: #8b80b6; stroke-width: 1.6; }
+.title { font-size: 30px; font-weight: 600; }
+.heading { font-size: 22px; font-weight: 600; text-anchor: start; }
+.name { font-size: 25px; font-weight: 600; }
+.detail { font-size: 18px; }
+.label { font-size: 18px; fill: #41424e; }
+.note { font-size: 19px; text-anchor: start; fill: #41424e; }
+.edge { fill: none; stroke: #525563; stroke-width: 1.8; marker-end: url(#arrow); }
+</style>
+<rect width="1280" height="1140" fill="#fff"/>
+<text class="title" x="640" y="48">环境线程的连接、恢复与退出</text>
+<text class="detail" x="640" y="82">一个环境一个线程 · 停止事件可唤醒等待 · 同步操作结束后清理</text>
+<rect class="panel" x="30" y="110" width="1220" height="570" rx="14"/>
+<text class="heading" x="55" y="148">连接与自动恢复</text>
+<path class="edge" d="M280 220 H530"/>
+<path class="edge" d="M770 220 H990"/>
+<path class="edge" d="M575 260 V440"/>
+<path class="edge" d="M730 440 V260"/>
+<path class="edge" d="M1050 260 V440"/>
+<path class="edge" d="M1150 440 V260"/>
+<path class="edge" d="M990 480 H770"/>
+<text class="label" x="405" y="204">开始连接</text>
+<text class="label" x="880" y="204">SSH 探测通过</text>
+<text class="label" x="478" y="348">暂时性错误</text>
+<text class="label" x="819" y="348">退避到期</text>
+<text class="label" x="983" y="348">探测失败</text>
+<text class="label" x="1195" y="332">探测</text>
+<text class="label" x="1195" y="361">恢复</text>
+<text class="label" x="880" y="462">持续失败 ≥ 90 s</text>
+<rect class="node" x="80" y="180" width="200" height="80" rx="9"/>
+<text class="name" x="180" y="214">starting</text>
+<text class="detail" x="180" y="243">新线程等待连接</text>
+<rect class="node" x="530" y="180" width="240" height="80" rx="9"/>
+<text class="name" x="650" y="214">connecting</text>
+<text class="detail" x="650" y="243">获取材料并建立转发</text>
+<rect class="node" x="990" y="180" width="210" height="80" rx="9"/>
+<text class="name" x="1095" y="214">ready</text>
+<text class="detail" x="1095" y="243">转发可用，定期巡检</text>
+<rect class="node" x="530" y="440" width="240" height="80" rx="9"/>
+<text class="name" x="650" y="474">retrying</text>
+<text class="detail" x="650" y="503">退避 2–60 秒再连接</text>
+<rect class="node" x="990" y="440" width="210" height="80" rx="9"/>
+<text class="name" x="1095" y="474">recovering</text>
+<text class="detail" x="1095" y="503">等待 helper 自行恢复</text>
+<text class="note" x="70" y="571">helper 退出：ready / recovering → retrying，跳过 90 秒恢复宽限期。</text>
+<text class="note" x="70" y="611">手动重建：先停止该环境，清理完成后再用 start 启动新线程。</text>
+<text class="note" x="70" y="648">普通巡检保持原状态；成功连接或巡检会重置退避次数。</text>
+<rect class="panel" x="30" y="710" width="1220" height="335" rx="14"/>
+<text class="heading" x="55" y="748">所有活动状态共用的退出路径</text>
+<path class="edge" d="M440 885 H620"/>
+<path class="edge" d="M840 865 L1030 815"/>
+<path class="edge" d="M840 905 L1030 970"/>
+<text class="label" x="530" y="833">停止请求</text>
+<text class="label" x="530" y="860">或不可重试错误</text>
+<text class="label" x="925" y="815">用户停止</text>
+<text class="label" x="925" y="976">错误退出</text>
+<rect class="node" x="80" y="835" width="360" height="100" rx="9" stroke-dasharray="6 4"/>
+<text class="name" x="260" y="870">任意活动状态</text>
+<text class="detail" x="260" y="898">starting / connecting / ready</text>
+<text class="detail" x="260" y="923">recovering / retrying</text>
+<rect class="node" x="620" y="835" width="220" height="100" rx="9"/>
+<text class="name" x="730" y="876">stopping</text>
+<text class="detail" x="730" y="909">等待操作结束并清理</text>
+<rect class="node" x="1030" y="775" width="200" height="80" rx="9"/>
+<text class="name" x="1130" y="809">stopped</text>
+<text class="detail" x="1130" y="838">停止，清理完成</text>
+<rect class="node" x="1030" y="930" width="200" height="80" rx="9"/>
+<text class="name" x="1130" y="964">error</text>
+<text class="detail" x="1130" y="993">错误，清理完成</text>
+<text class="detail" x="640" y="1091">stopped / error → start → 创建新线程（starting）；旧线程尚未结束时拒绝启动。</text>
+</svg>

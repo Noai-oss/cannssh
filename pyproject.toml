@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cannssh"
+version = "0.1.0"
+description = "Unofficial SSH CLI for CANNLab development environments on Windows"
+authors = [{ name = "Noai-oss" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx[socks]>=0.28.1,<0.29",
+    "pywin32>=312",
+]
+
+[project.scripts]
+cannssh = "cannssh.cli:cli"
+
+[project.urls]
+Repository = "https://github.com/Noai-oss/cannssh"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

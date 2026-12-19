@@ -1,0 +1,32 @@
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.log
+*.egg-info/
+build/
+dist/
+
+# Local credentials, connection data, and downloaded helper files
+.cannssh/
+.local/
+/config.json
+pat.dpapi
+known_hosts
+keys/
+runtime/
+helper/
+vendor/
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+*.zip
+*.vsix
+*.bak
+*.tmp
+
+# Editor settings may contain personal paths
+.vscode/
+.idea/
