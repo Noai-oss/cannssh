@@ -122,20 +122,23 @@ cannssh start
 
 ## 开发
 
-在源码根目录可用 `uv tool install --editable .` 安装开发版，改动后重启后台。
-
-安装开发工具并运行检查。
+在源码根目录执行以下命令。
 
 ```powershell
 uv sync
 uv tool install pre-commit
 pre-commit install
+
 pre-commit run --all-files
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-Ruff 会自动修复和格式化 Python 文件。提交前请检查并重新暂存改动。
+用 `uv run cannssh --help` 查看命令帮助。修改源码后，重启正在运行的后台进程。
 
-测试使用隔离目录，不连接真实云端。helper 回归测试需要 Node.js 和固定版本的官方原文件。可用 `cannssh install-helper` 准备缓存，或将 `CANNSSH_TEST_HELPER` 指向原文件。测试会校验 SHA-256，缺少运行条件时会跳过相关用例。
+pre-commit 会自动检查并格式化 Python 文件。提交前请检查并重新暂存自动修复的改动。
+
+测试在隔离目录中运行，不连接 CANNLab。缺少 Node.js 或官方 helper 原文件时，会跳过依赖它们的回归测试。
+
+要运行这些测试，请安装 Node.js，并在测试前运行 `uv run cannssh install-helper`。如果已有指定版本的原文件，也可以将环境变量 `CANNSSH_TEST_HELPER` 指向该文件。测试会校验文件的 SHA-256。
 
 更多细节见[架构与维护约定](https://github.com/Noai-oss/cannssh/blob/main/docs/architecture.md)和[连接建立与 helper 接口交互](https://github.com/Noai-oss/cannssh/blob/main/docs/forwarding-protocol.md)。
