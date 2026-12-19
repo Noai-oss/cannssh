@@ -1,6 +1,8 @@
 # cannssh
 
-cannssh 是 Windows 上的非官方 CANNLab SSH 连接工具。你可以用固定的本地别名和端口连接 CPU 或 NPU 开发环境，无需启动 VS Code。
+[CANNLab](https://gitcode.com/org/cann/cannlab) 是 CANN 社区提供的云端开发平台，支持创建 CPU 和 NPU 开发环境。
+
+cannssh 是 Windows 上的非官方 SSH 连接工具。你可以用固定的本地别名和端口连接 CANNLab 开发环境，无需启动 VS Code。
 
 ## 安装与首次连接
 
@@ -16,6 +18,8 @@ cannssh add
 ```
 
 找不到 `cannssh` 时，运行 `uv tool update-shell` 并重新打开终端。
+
+`cannssh install-helper` 首次运行时会下载固定版本的 CANNLab 官方扩展包，提取并校验 helper，生成本地转发所需的修复版。后续运行时会优先复用通过校验的缓存。
 
 `login` 提示输入 PAT 时，粘贴个人访问令牌。输入不会回显。所有环境共用一个账号，更换令牌后重新登录即可。
 
@@ -86,7 +90,10 @@ Include "~/.cannssh/runtime/ssh-*.conf"
 
 转发进入 `ready` 后，执行 `ssh cpu` 或在编辑器里选择 `cpu`。首次连接和重连时，cannssh 会自动更新 SSH 配置。
 
-在 MobaXterm 中，主机填 `127.0.0.1`，端口、用户名和私钥路径从 `cannssh status` 获取。建议选择 **SSH2**，文件浏览器选择 **SCP (enhanced speed)**。
+在 MobaXterm 中，主机填 `127.0.0.1`，端口、用户名和私钥路径从 `cannssh status` 获取。
+
+- SSH 协议版本选 **SSH2**。
+- 文件浏览器的传输模式选 **SCP (enhanced speed)**。
 
 ## 常见问题
 
